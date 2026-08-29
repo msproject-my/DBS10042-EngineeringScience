@@ -8,7 +8,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Outfit, Space Grotesk & Plus Jakarta Sans -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -25,7 +25,6 @@
     .font-mono-num {
       font-family: 'Space Grotesk', sans-serif;
     }
-    /* Anti-Copy & Anti-Select */
     .no-select {
       -webkit-touch-callout: none;
       -webkit-user-select: none;
@@ -34,7 +33,6 @@
       -ms-user-select: none;
       user-select: none;
     }
-    /* Kesan 3D Text & Badge Poster */
     .text-3d-yellow {
       color: #FDE047;
       text-shadow: 0 2px 0 #CA8A04, 0 4px 0 #854D0E, 0 6px 8px rgba(0,0,0,0.35);
@@ -67,14 +65,10 @@
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 no-select relative overflow-x-hidden flex flex-col justify-between">
 
-  <!-- ==========================================
-      1. TERA AIR KESELAMATAN DINAMIK (WATERMARK)
-      ========================================== -->
+  <!-- WATERMARK -->
   <div id="watermarkLayer" class="fixed inset-0 pointer-events-none z-30 opacity-[0.045] overflow-hidden hidden flex-wrap gap-14 p-6 items-center justify-center"></div>
 
-  <!-- ==========================================
-      2. AMARAN KESELAMATAN & STATUS TOAST POPUP
-      ========================================== -->
+  <!-- TOAST NOTIFICATION -->
   <div id="securityToast" class="fixed top-5 right-5 z-50 max-w-sm bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 shadow-2xl backdrop-blur-md hidden transition-all duration-300 transform">
     <div class="flex items-start gap-3">
       <div class="p-2 bg-rose-500 text-white rounded-xl flex items-center justify-center shrink-0 shadow-sm">
@@ -89,7 +83,6 @@
     </div>
   </div>
 
-  <!-- NOTIFIKASI PEMBUKAAN PAUTAN PANTAS (PUP-UP TOAST MAKLUMAT) -->
   <div id="quickActionToast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900/95 text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-sky-400 flex items-center gap-3 hidden transition-all duration-300">
     <div class="w-7 h-7 rounded-xl bg-emerald-500 flex items-center justify-center text-white shrink-0">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,20 +95,14 @@
     </div>
   </div>
 
-  <!-- ==========================================
-      3. BANNER AMARAN TIDAK AKTIF (COUNTDOWN)
-      ========================================== -->
+  <!-- BANNER AMARAN TIMEOUT -->
   <div id="inactivityWarningBanner" class="sticky top-0 z-40 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white px-4 py-2 text-center text-xs font-black shadow-lg hidden animate-pulse border-b-2 border-amber-300 font-poster">
     <span id="inactivityWarningText">Amaran: Sesi anda akan ditamatkan dalam 60 saat kerana tiada aktiviti. Sentuh skrin untuk kekal aktif.</span>
   </div>
 
-  <!-- ==========================================
-      4. BAR STATUS ATAS (POLITEKNIK TOP BAR)
-      ========================================== -->
+  <!-- NAV BAR -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-sky-200 shadow-sm px-4 py-2.5">
     <div class="max-w-2xl mx-auto flex items-center justify-between">
-      
-      <!-- Lencana Politeknik Malaysia -->
       <div class="flex items-center gap-2.5">
         <div class="px-2.5 py-1 bg-white border-2 border-sky-400 rounded-xl shadow-xs flex items-center gap-1.5">
           <div class="w-3.5 h-3.5 bg-red-600 rounded-xs transform rotate-45 flex items-center justify-center">
@@ -130,30 +117,18 @@
           DBS10042 &bull; Engineering Science
         </div>
       </div>
-
-      <!-- Bahagian Kawalan Sesi -->
       <div id="headerNavRight" class="flex items-center gap-2"></div>
     </div>
   </nav>
 
-  <!-- ==========================================
-      5. KANDUNGAN UTAMA (PORTAL & POSTER DESIGN)
-      ========================================== -->
+  <!-- MAIN PORTAL -->
   <main class="max-w-2xl mx-auto px-3 sm:px-4 py-5 flex-1 w-full">
-
     <div id="viewPortal" class="flex flex-col items-center">
-      
-      <!-- ==========================================
-          HEADER UTAMA POSTER (GAYA INFOGRAFIK POLITEKNIK)
-          ========================================== -->
       <div class="w-full poster-bg-grid rounded-3xl p-5 sm:p-6 text-white shadow-2xl border-4 border-white card-3d-poster relative overflow-hidden mb-6">
-        
-        <!-- Bintang Hiasan 3D -->
         <div class="absolute top-4 right-4 text-amber-300 font-black text-2xl select-none animate-bounce">★</div>
         <div class="absolute top-16 right-10 text-amber-200 font-black text-base select-none">✦</div>
         <div class="absolute top-8 left-4 text-sky-200 font-black text-lg select-none">✦</div>
 
-        <!-- Logo Politeknik Port Dickson Card -->
         <div class="inline-flex items-center gap-2 bg-white text-slate-900 px-3.5 py-1.5 rounded-2xl shadow-md border border-slate-200 mb-3">
           <div class="w-5 h-5 bg-red-600 rounded flex items-center justify-center text-white font-poster font-black text-[10px]">
             PM
@@ -164,7 +139,6 @@
           </div>
         </div>
 
-        <!-- Tajuk Poster 3D Besar -->
         <div class="text-center my-2">
           <div class="inline-block bg-blue-900/60 backdrop-blur-md px-3.5 py-1 rounded-full border border-sky-300/40 text-[11px] font-poster font-black tracking-widest uppercase text-sky-200 mb-1">
             PORTAL RUJUKAN
@@ -177,14 +151,12 @@
           </div>
         </div>
 
-        <!-- Sesi Pill Badge Merah -->
         <div class="flex justify-center my-2.5">
           <div class="badge-3d-red px-5 py-1.5 rounded-full border-2 border-white/80 text-white font-poster font-black text-xs sm:text-sm tracking-wider uppercase flex items-center gap-1.5 shadow-lg">
             <span>SESI 1 : 2026/2027</span>
           </div>
         </div>
 
-        <!-- Maklumat Pensyarah -->
         <div class="mt-4 pt-3.5 border-t-2 border-white/30 bg-blue-950/40 backdrop-blur-sm rounded-2xl p-3 text-center border border-white/20">
           <p class="text-xs text-sky-100 font-medium leading-relaxed">
             Klik mana-mana butang bahan di bawah untuk membuka terus nota Google Drive & video amali.
@@ -195,7 +167,6 @@
           </div>
         </div>
 
-        <!-- Kad Pelajar Aktif (Ditunjukkan Selepas Pelajar Log Masuk) -->
         <div id="studentBadgeContainer" class="mt-3.5 hidden">
           <div class="bg-amber-400 text-slate-950 rounded-2xl p-3 border-2 border-amber-200 shadow-md flex items-center justify-between text-xs">
             <div>
@@ -212,14 +183,13 @@
           </div>
         </div>
 
-        <!-- Bar Mod Pensyarah (Hanya untuk Pensyarah) -->
         <div id="lecturerLiveBar" class="mt-3.5 hidden">
           <div class="bg-white text-slate-900 rounded-2xl p-3 border-2 border-blue-400 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
               <div>
                 <p class="text-xs font-poster font-black text-blue-900">Mod Pensyarah: Paparan Pelajar Aktif</p>
-                <p class="text-[10px] text-slate-600 font-medium">Akses anda <strong>tidak akan dikira</strong> sebagai capaian pelajar.</p>
+                <p class="text-[10px] text-slate-600 font-medium">Anda boleh terus mengakses bahan di bawah.</p>
               </div>
             </div>
             <button onclick="toggleAnalyticsDrawer(true)" class="badge-3d-blue px-3.5 py-1.5 rounded-xl text-white text-xs font-poster font-black flex items-center justify-center gap-1.5">
@@ -228,17 +198,10 @@
             </button>
           </div>
         </div>
-
       </div>
 
-      <!-- ==========================================
-          SENARAI SEKSYEN KAD BAHAN & BUTANG LANGSUNG
-          ========================================== -->
       <div id="linksContainer" class="w-full space-y-6"></div>
 
-      <!-- ==========================================
-          KOTAK NOTA PENTING
-          ========================================== -->
       <div class="w-full mt-6 bg-amber-400 border-3 border-amber-500 rounded-3xl p-4 shadow-lg flex items-start gap-3.5 text-slate-950">
         <div class="w-10 h-10 bg-red-600 text-white rounded-2xl flex items-center justify-center font-poster font-black text-xl shadow-md shrink-0">
           !
@@ -252,14 +215,9 @@
           </p>
         </div>
       </div>
-
     </div>
-
   </main>
 
-  <!-- ==========================================
-      6. BUTANG TERAPUNG ANALISIS PENSYARAH
-      ========================================== -->
   <div id="floatingLecturerBtn" class="fixed bottom-5 right-5 z-40 hidden animate-bounce">
     <button onclick="toggleAnalyticsDrawer(true)" class="badge-3d-blue flex items-center gap-2 px-4 py-3 text-white rounded-2xl border-2 border-white font-poster font-black text-xs hover:scale-105 transition-transform">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -269,13 +227,9 @@
     </button>
   </div>
 
-  <!-- ==========================================
-      7. PANEL LACI ANALISIS CAPAIAN (DRAWER)
-      ========================================== -->
+  <!-- DRAWER ANALISIS -->
   <div id="analyticsDrawerOverlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden justify-end transition-opacity duration-300">
-    <div class="bg-white w-full max-w-2xl h-full flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-right duration-300">
-      
-      <!-- Header Drawer Poster Style -->
+    <div class="bg-white w-full max-w-2xl h-full flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 sm:p-5 bg-gradient-to-r from-blue-900 via-sky-900 to-slate-900 text-white flex items-center justify-between border-b-4 border-amber-400">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center font-black shadow-md">
@@ -291,7 +245,6 @@
         </button>
       </div>
 
-      <!-- Statistik Pantas -->
       <div class="p-4 bg-sky-50 border-b border-sky-200 grid grid-cols-3 gap-2.5 text-center">
         <div class="bg-white p-3 rounded-2xl border-2 border-blue-400 shadow-xs">
           <span class="text-[10px] font-poster font-black text-blue-800 uppercase block">Jumlah Capaian</span>
@@ -307,7 +260,6 @@
         </div>
       </div>
 
-      <!-- Carian & Tapisan -->
       <div class="p-3 bg-white border-b border-slate-200 flex flex-col sm:flex-row gap-2">
         <div class="flex-1 relative">
           <input type="text" id="adminSearchInput" oninput="renderAdminLogs()" placeholder="Cari nama, no. pelajar atau tajuk bahan..." class="w-full px-3.5 py-2 bg-slate-50 border-2 border-slate-300 rounded-xl text-xs focus:outline-none focus:border-blue-500 font-medium" />
@@ -325,7 +277,6 @@
         </div>
       </div>
 
-      <!-- Jadual Rekod -->
       <div class="flex-1 overflow-y-auto p-3">
         <div class="border-2 border-blue-200 rounded-2xl overflow-hidden shadow-xs">
           <table class="w-full text-left border-collapse text-xs">
@@ -343,17 +294,11 @@
       </div>
 
       <div class="p-3 bg-sky-50 border-t border-sky-200 text-center">
-        <p class="text-[11px] text-blue-950 font-bold">
-          Data capaian dihantar secara langsung ke Google Sheets penyelaras.
-        </p>
+        <p class="text-[11px] text-blue-950 font-bold">Data capaian dihantar secara langsung ke Google Sheets penyelaras.</p>
       </div>
-
     </div>
   </div>
 
-  <!-- ==========================================
-      8. FOOTER DENGAN HAK CIPTA MOHDSAIFULPAHRUDIN
-      ========================================== -->
   <footer class="w-full bg-white border-t-2 border-slate-200 py-5 px-4 text-center mt-6">
     <div class="max-w-2xl mx-auto space-y-2">
       <div class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-900 to-sky-800 text-white px-4 py-1.5 rounded-full text-[11px] font-poster font-black shadow-sm">
@@ -369,9 +314,7 @@
     </div>
   </footer>
 
-  <!-- ==========================================
-      9. MODAL LOG MASUK (DEFAULT KELAS KOSONG)
-      ========================================== -->
+  <!-- MODAL LOG MASUK -->
   <div id="loginModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-blue-600 relative card-3d-poster">
       
@@ -383,16 +326,14 @@
         <p id="modalSubtitle" class="text-xs text-slate-600 font-bold mt-1">Sila lengkapkan butiran anda sebelum mengakses nota & amali.</p>
       </div>
 
-      <!-- Notis Auto-logout jika berlaku -->
       <div id="autoLogoutAlert" class="mb-3.5 p-3 bg-amber-100 border-2 border-amber-400 rounded-2xl text-xs text-amber-950 hidden items-start gap-2 font-bold font-poster">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span>Sesi anda telah ditamatkan secara automatik kerana tiada aktiviti selama 5 minit. Sila log masuk semula.</span>
       </div>
 
-      <!-- Mesej Ralat Borang -->
       <div id="formErrorMsg" class="mb-3 p-2.5 bg-rose-100 border-2 border-rose-300 rounded-xl text-xs text-rose-800 hidden items-center gap-2 font-bold font-poster"></div>
 
-      <!-- Borang Pelajar -->
+      <!-- BORANG PELAJAR -->
       <form id="studentLoginForm" onsubmit="handleStudentLoginSubmit(event)" class="space-y-3.5">
         <div>
           <label class="block text-[11px] font-poster font-black text-slate-800 uppercase mb-1">
@@ -408,7 +349,6 @@
           <input type="text" id="inputStudentId" required placeholder="Contoh: 16DAD23F1004" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-300 rounded-xl text-xs uppercase font-mono-num focus:outline-none focus:border-blue-600 font-black tracking-wider" />
         </div>
 
-        <!-- Dropdown Kelas (Default: Kosong / Sila Pilih) -->
         <div>
           <label class="block text-[11px] font-poster font-black text-slate-800 uppercase mb-1">
             Kelas <span class="text-red-500">*</span>
@@ -430,7 +370,6 @@
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
 
-        <!-- Pautan Log Masuk Pensyarah -->
         <div class="pt-2 text-center border-t border-slate-200">
           <button type="button" onclick="switchLoginView('lecturer')" class="text-[11px] text-blue-700 hover:text-blue-900 font-poster font-black inline-flex items-center gap-1">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
@@ -439,7 +378,7 @@
         </div>
       </form>
 
-      <!-- Borang Pensyarah (Kata Laluan Dirahsiakan) -->
+      <!-- BORANG PENSYARAH -->
       <form id="lecturerLoginForm" onsubmit="handleLecturerLoginSubmit(event)" class="space-y-4 hidden">
         <div>
           <label class="block text-[11px] font-poster font-black text-slate-800 uppercase mb-1">Kod Akses Pensyarah</label>
@@ -459,20 +398,10 @@
     </div>
   </div>
 
-  <!-- ==========================================
-      10. LOGIK JAVASCRIPT & DATA PAUTAN SEBENAR
-      ========================================== -->
   <script>
-    // -------------------------------------------------------------
-    // URL GOOGLE APPS SCRIPT WEBHOOK RASMI
-    // -------------------------------------------------------------
     const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzcBHKiLPatgTYbQ9HnpXQgnKTxyNBwzOkyc3TNBNi71Td0n3QDFCR2Er7TQfNKJ6vS/exec";
 
-    // -------------------------------------------------------------
-    // SENARAI 11 PAUTAN SEBENAR DBS10042 (KEMASKINI PENUH)
-    // -------------------------------------------------------------
     const linksData = [
-      // KATEGORI 1: NOTA RUJUKAN MENGIKUT BAB (GAYA FRP - BIRU DIRAJA)
       {
         id: 'ch1',
         category: 'FAIL NOTA KULIAH & BAB',
@@ -539,8 +468,6 @@
         iconType: 'file',
         clickCount: 0
       },
-
-      // KATEGORI 2: TEST & FINAL EXAMINATION COLLECTION (GAYA MERAH KARANG & EMAS)
       {
         id: 'fe1',
         category: 'TEST & FINAL EXAMINATION COLLECTION',
@@ -563,8 +490,6 @@
         iconType: 'video',
         clickCount: 0
       },
-
-      // KATEGORI 3: PRACTICAL WORK VIDEO (GAYA FPK - HIJAU ZAMRUD)
       {
         id: 'pw1',
         category: 'PRACTICAL WORK VIDEO',
@@ -581,7 +506,7 @@
         category: 'PRACTICAL WORK VIDEO',
         categoryTheme: 'green',
         itemNumber: '2',
-        title: 'PRACTICAL WORK 2: ARCHIMEDES' PRINCIPLE',
+        title: 'PRACTICAL WORK 2: ARCHIMEDES\' PRINCIPLE',
         url: 'https://youtu.be/FkIvZmpxHfM',
         description: 'Prinsip keapungan, daya julang ke atas & ketumpatan bendalir.',
         iconType: 'video',
@@ -600,57 +525,35 @@
       }
     ];
 
-    // State Sistem
-    let currentUser = null; // { name, studentId, className, role: 'student'|'lecturer' }
+    let currentUser = null;
     let accessLogs = [];
-    const INACTIVITY_LIMIT = 300; // 5 Minit (300 Saat)
+    const INACTIVITY_LIMIT = 300;
     let secondsRemaining = INACTIVITY_LIMIT;
     let inactivityInterval = null;
 
-    // -------------------------------------------------------------
-    // FUNGSI UTAMA: HANTAR REKOD KE GOOGLE SHEETS
-    // -------------------------------------------------------------
-    async function sendAccessToGoogleSheet(payload) {
+    // FUNGSI PENGHANTARAN GSHEET SAFE NON-BLOCKING
+    function sendAccessToGoogleSheet(payload) {
+      if (!GSHEET_WEBHOOK_URL) return;
       try {
-        if (GSHEET_WEBHOOK_URL && GSHEET_WEBHOOK_URL.startsWith("http")) {
-          fetch(GSHEET_WEBHOOK_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          }).catch(e => console.log('GSheet sync background:', e));
-        }
-      } catch (err) {
-        console.warn('GSheet offline log:', err);
-      }
+        fetch(GSHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
     }
 
-    // -------------------------------------------------------------
-    // KESELAMATAN: ANTI-TIRU, ANTI-KLIK KANAN & SEKATAN DEVTOOLS
-    // -------------------------------------------------------------
+    // ANTI-COPY & PROTECTION
     window.addEventListener('contextmenu', function (e) {
       e.preventDefault();
       showSecurityToast("Klik Kanan Dihalang", "Hak cipta bahan pengajaran terpelihara © MOHDSAIFULPAHRUDIN.");
     });
 
     window.addEventListener('keydown', function (e) {
-      if (e.key === 'F12') {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) || (e.ctrlKey && ['u', 'U', 's', 'S', 'p', 'P'].includes(e.key))) {
         e.preventDefault();
-        showSecurityToast("Pemeriksaan Kod Dihalang", "Akses Developer Tools disekat.");
-      }
-      if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
-        e.preventDefault();
-        showSecurityToast("Inspect Element Dihalang", "Pemeriksaan elemen web disekat.");
-      }
-      if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
-        e.preventDefault();
-        showSecurityToast("Lihat Kod Dihalang", "Melihat kod sumber halaman disekat.");
-      }
-      if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P')) {
-        e.preventDefault();
-        showSecurityToast("Simpan/Cetak Dihalang", "Menyimpan dan mencetak halaman disekat.");
+        showSecurityToast("Akses Dihalang", "Tindakan keselamatan aktif.");
       }
     });
 
@@ -659,23 +562,16 @@
       document.getElementById('toastTitle').innerText = title;
       document.getElementById('toastMessage').innerText = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3500);
+      setTimeout(() => toast.classList.add('hidden'), 3500);
     }
 
     function showQuickActionToast(materialTitle) {
       const toast = document.getElementById('quickActionToast');
       document.getElementById('quickToastText').innerText = `Membuka: ${materialTitle}`;
       toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2500);
+      setTimeout(() => toast.classList.add('hidden'), 2500);
     }
 
-    // -------------------------------------------------------------
-    // PEMASA 5 MINIT (INACTIVITY AUTO LOGOUT - HANYA UNTUK PELAJAR)
-    // -------------------------------------------------------------
     function resetInactivityTimer() {
       if (currentUser && currentUser.role === 'student') {
         secondsRemaining = INACTIVITY_LIMIT;
@@ -693,7 +589,6 @@
 
       inactivityInterval = setInterval(() => {
         if (!currentUser || currentUser.role !== 'student') return;
-
         secondsRemaining--;
         updateHeaderNav();
 
@@ -715,27 +610,22 @@
       return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
     }
 
-    // -------------------------------------------------------------
-    // PENGENDALIAN LOG MASUK (PELAJAR & PENSYARAH)
-    // -------------------------------------------------------------
     function switchLoginView(role) {
       const studentForm = document.getElementById('studentLoginForm');
       const lecturerForm = document.getElementById('lecturerLoginForm');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalSubtitle = document.getElementById('modalSubtitle');
       const errorMsg = document.getElementById('formErrorMsg');
       errorMsg.classList.add('hidden');
 
       if (role === 'lecturer') {
         studentForm.classList.add('hidden');
         lecturerForm.classList.remove('hidden');
-        modalTitle.innerText = "Log Masuk Pensyarah";
-        modalSubtitle.innerText = "Sila masukkan kod akses keselamatan pentadbir.";
+        document.getElementById('modalTitle').innerText = "Log Masuk Pensyarah";
+        document.getElementById('modalSubtitle').innerText = "Sila masukkan kod akses keselamatan pentadbir.";
       } else {
         lecturerForm.classList.add('hidden');
         studentForm.classList.remove('hidden');
-        modalTitle.innerText = "DBS10042 ENGINEERING SCIENCE";
-        modalSubtitle.innerText = "Sila lengkapkan butiran anda sebelum mengakses nota & amali.";
+        document.getElementById('modalTitle').innerText = "DBS10042 ENGINEERING SCIENCE";
+        document.getElementById('modalSubtitle').innerText = "Sila lengkapkan butiran anda sebelum mengakses nota & amali.";
       }
     }
 
@@ -756,12 +646,7 @@
       errorMsg.classList.add('hidden');
       document.getElementById('autoLogoutAlert').classList.add('hidden');
 
-      currentUser = {
-        name: name,
-        studentId: studentId,
-        className: className, // DAD1A atau DEP1C
-        role: 'student'
-      };
+      currentUser = { name, studentId, className, role: 'student' };
 
       document.getElementById('loginModal').classList.add('hidden');
       document.getElementById('lecturerLiveBar').classList.add('hidden');
@@ -779,8 +664,7 @@
       const pin = document.getElementById('inputLecturerPin').value.trim();
       const errorMsg = document.getElementById('formErrorMsg');
 
-      // Semakan PIN Pensyarah
-      if (pin === 'admin123' || pin === 'dbs10042' || pin === 'pensyarah' || pin === 'saiful') {
+      if (['admin123', 'dbs10042', 'pensyarah', 'saiful'].includes(pin.toLowerCase())) {
         currentUser = {
           name: 'En. Mohd Saiful Pahrudin',
           studentId: 'STAFF-AUTH',
@@ -830,26 +714,17 @@
       renderLinks();
     }
 
-    // -------------------------------------------------------------
-    // PENGENDALIAN CAPAIAN BAHAN APABILA PAUTAN DITEKAN (NATIVE <a> TAG)
-    // -------------------------------------------------------------
+    // PENGENDALIAN PAUTAN (MEMBENARKAN BUKA BILA BERADA DI GITHUB PAGES)
     function handleLinkClick(e, linkId) {
-      // 1. Jika belum log masuk, sekat navegasi dan tunjuk modal log masuk
       if (!currentUser) {
         e.preventDefault();
         document.getElementById('loginModal').classList.remove('hidden');
-        return;
+        return false;
       }
 
       const item = linksData.find(l => l.id === linkId);
-      if (!item) return;
+      if (!item) return true;
 
-      // 2. JIKA PENSYARAH: Biarkan tag <a> membuka link secara semula jadi tanpa merekodkan log
-      if (currentUser.role === 'lecturer') {
-        return;
-      }
-
-      // 3. JIKA PELAJAR: Catat log & hantar ke Google Sheets di latar belakang
       if (currentUser.role === 'student') {
         resetInactivityTimer();
         const now = new Date();
@@ -866,22 +741,17 @@
           url: item.url
         };
 
-        // Tambah log ke memori tempatan
         accessLogs.unshift(newLog);
         item.clickCount++;
 
-        // Hantar ke Google Sheets
         sendAccessToGoogleSheet(newLog);
 
-        // Kemaskini bilangan tontonan pada UI
         const badgeElem = document.getElementById(`countBadge_${item.id}`);
-        if (badgeElem) {
-          badgeElem.innerText = `${item.clickCount} dibuka`;
-        }
+        if (badgeElem) badgeElem.innerText = `${item.clickCount} dibuka`;
 
-        // Paparkan notis pembukaan ringkas
         showQuickActionToast(item.title);
       }
+      return true;
     }
 
     function toggleAnalyticsDrawer(open) {
@@ -896,9 +766,6 @@
       }
     }
 
-    // -------------------------------------------------------------
-    // KEMASKINI UI (WATERMARK, BADGE, HEADER & JADUAL)
-    // -------------------------------------------------------------
     function updateStudentWatermark() {
       const watermarkLayer = document.getElementById('watermarkLayer');
       if (currentUser && currentUser.role === 'student') {
@@ -963,9 +830,6 @@
       }
     }
 
-    // -------------------------------------------------------------
-    // RENDER SENARAI BUTANG BAHAN BERGAYA POSTER (NATIVE <a> TAGS)
-    // -------------------------------------------------------------
     function renderLinks() {
       const container = document.getElementById('linksContainer');
       const categories = [...new Set(linksData.map(l => l.category))];
@@ -994,8 +858,6 @@
 
         html += `
           <div class="bg-white rounded-3xl border-4 ${cardBorder} shadow-xl overflow-hidden card-3d-poster">
-            
-            <!-- Header Kategori 3D -->
             <div class="${headerBg} text-white px-4 py-3 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-base">${sectionIcon}</span>
@@ -1007,8 +869,6 @@
                 ${catLinks.length} Bahan
               </span>
             </div>
-
-            <!-- Senarai Baris Bahan (Native <a> Hyperlink) -->
             <div class="divide-y-2 divide-slate-100 p-2 sm:p-3 space-y-2">
         `;
 
@@ -1022,15 +882,11 @@
             : `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
 
           html += `
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="handleLinkClick(event, '${item.id}')" class="group flex items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-sky-50/70 border-2 border-slate-200 hover:border-blue-400 transition-all cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0 shadow-xs no-underline text-slate-900">
-              
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="return handleLinkClick(event, '${item.id}')" class="group flex items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-sky-50/70 border-2 border-slate-200 hover:border-blue-400 transition-all cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0 shadow-xs no-underline text-slate-900">
               <div class="flex items-center gap-3">
-                <!-- Nombor Item Bulatan 3D Poster Style -->
                 <div class="w-8 h-8 rounded-full ${numberBadgeClass} font-mono-num font-black text-xs flex items-center justify-center shrink-0 shadow-md">
                   ${item.itemNumber}
                 </div>
-
-                <!-- Tajuk & Penerangan -->
                 <div>
                   <div class="flex items-center gap-1.5">
                     <span class="p-1 bg-white rounded-md border border-slate-200">${iconSvg}</span>
@@ -1043,8 +899,6 @@
                   </p>
                 </div>
               </div>
-
-              <!-- Lencana Tindakan & Bilangan Akses -->
               <div class="flex items-center gap-2 shrink-0 ml-2">
                 <span id="countBadge_${item.id}" class="text-[10px] font-poster font-black bg-white px-2 py-0.5 rounded-md border border-slate-300 text-slate-700">
                   ${item.clickCount} dibuka
@@ -1055,7 +909,6 @@
                   </svg>
                 </span>
               </div>
-
             </a>
           `;
         });
@@ -1066,9 +919,6 @@
       container.innerHTML = html;
     }
 
-    // -------------------------------------------------------------
-    // RENDER JADUAL PEMANTAUAN ADMIN & EKSPORT CSV
-    // -------------------------------------------------------------
     function renderAdminLogs() {
       const search = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
       const filterClass = document.getElementById('adminFilterClass')?.value || 'ALL';
